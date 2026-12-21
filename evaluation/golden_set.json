@@ -1,0 +1,1098 @@
+[
+  {
+    "id": 1,
+    "kind": "typical",
+    "question": "Сколько сделок в 2021 году?",
+    "expected": {
+      "status": "ok",
+      "rows": [
+        {
+          "deals": 273,
+          "total": 242039621.81,
+          "average": 886592.02
+        }
+      ],
+      "totals": [
+        {
+          "deals": 273,
+          "total": 242039621.81,
+          "average": 886592.02
+        }
+      ]
+    },
+    "pass_condition": "Exact status and rows; totals for ok; monetary tolerance 0.01"
+  },
+  {
+    "id": 2,
+    "kind": "typical",
+    "question": "Сколько сделок в 2022 году?",
+    "expected": {
+      "status": "ok",
+      "rows": [
+        {
+          "deals": 236,
+          "total": 215930427.96,
+          "average": 914959.44
+        }
+      ],
+      "totals": [
+        {
+          "deals": 236,
+          "total": 215930427.96,
+          "average": 914959.44
+        }
+      ]
+    },
+    "pass_condition": "Exact status and rows; totals for ok; monetary tolerance 0.01"
+  },
+  {
+    "id": 3,
+    "kind": "typical",
+    "question": "Сколько сделок в 2023 году?",
+    "expected": {
+      "status": "ok",
+      "rows": [
+        {
+          "deals": 164,
+          "total": 135325084.98,
+          "average": 825152.96
+        }
+      ],
+      "totals": [
+        {
+          "deals": 164,
+          "total": 135325084.98,
+          "average": 825152.96
+        }
+      ]
+    },
+    "pass_condition": "Exact status and rows; totals for ok; monetary tolerance 0.01"
+  },
+  {
+    "id": 4,
+    "kind": "typical",
+    "question": "Сколько сделок в 2024 году?",
+    "expected": {
+      "status": "ok",
+      "rows": [
+        {
+          "deals": 179,
+          "total": 150366416.84,
+          "average": 840035.85
+        }
+      ],
+      "totals": [
+        {
+          "deals": 179,
+          "total": 150366416.84,
+          "average": 840035.85
+        }
+      ]
+    },
+    "pass_condition": "Exact status and rows; totals for ok; monetary tolerance 0.01"
+  },
+  {
+    "id": 5,
+    "kind": "typical",
+    "question": "Сколько сделок в 2025 году?",
+    "expected": {
+      "status": "ok",
+      "rows": [
+        {
+          "deals": 97,
+          "total": 81983427.35,
+          "average": 845189.97
+        }
+      ],
+      "totals": [
+        {
+          "deals": 97,
+          "total": 81983427.35,
+          "average": 845189.97
+        }
+      ]
+    },
+    "pass_condition": "Exact status and rows; totals for ok; monetary tolerance 0.01"
+  },
+  {
+    "id": 6,
+    "kind": "typical",
+    "question": "Сколько сделок в 2026 году?",
+    "expected": {
+      "status": "ok",
+      "rows": [
+        {
+          "deals": 51,
+          "total": 45153700.7,
+          "average": 885366.68
+        }
+      ],
+      "totals": [
+        {
+          "deals": 51,
+          "total": 45153700.7,
+          "average": 885366.68
+        }
+      ]
+    },
+    "pass_condition": "Exact status and rows; totals for ok; monetary tolerance 0.01"
+  },
+  {
+    "id": 7,
+    "kind": "typical",
+    "question": "Средняя цена продажи за 2025-01",
+    "expected": {
+      "status": "ok",
+      "rows": [
+        {
+          "deals": 11,
+          "total": 9095987.66,
+          "average": 826907.97
+        }
+      ],
+      "totals": [
+        {
+          "deals": 11,
+          "total": 9095987.66,
+          "average": 826907.97
+        }
+      ]
+    },
+    "pass_condition": "Exact status and rows; totals for ok; monetary tolerance 0.01"
+  },
+  {
+    "id": 8,
+    "kind": "typical",
+    "question": "Средняя цена продажи за 2025-06",
+    "expected": {
+      "status": "ok",
+      "rows": [
+        {
+          "deals": 4,
+          "total": 4534365.3,
+          "average": 1133591.33
+        }
+      ],
+      "totals": [
+        {
+          "deals": 4,
+          "total": 4534365.3,
+          "average": 1133591.33
+        }
+      ]
+    },
+    "pass_condition": "Exact status and rows; totals for ok; monetary tolerance 0.01"
+  },
+  {
+    "id": 9,
+    "kind": "typical",
+    "question": "Средняя цена продажи за 2025-11",
+    "expected": {
+      "status": "ok",
+      "rows": [
+        {
+          "deals": 11,
+          "total": 9266918.8,
+          "average": 842447.16
+        }
+      ],
+      "totals": [
+        {
+          "deals": 11,
+          "total": 9266918.8,
+          "average": 842447.16
+        }
+      ]
+    },
+    "pass_condition": "Exact status and rows; totals for ok; monetary tolerance 0.01"
+  },
+  {
+    "id": 10,
+    "kind": "typical",
+    "question": "Средняя цена продажи за 2026-07",
+    "expected": {
+      "status": "ok",
+      "rows": [
+        {
+          "deals": 1,
+          "total": 840668.43,
+          "average": 840668.43
+        }
+      ],
+      "totals": [
+        {
+          "deals": 1,
+          "total": 840668.43,
+          "average": 840668.43
+        }
+      ]
+    },
+    "pass_condition": "Exact status and rows; totals for ok; monetary tolerance 0.01"
+  },
+  {
+    "id": 11,
+    "kind": "typical",
+    "question": "Суммарная стоимость сделок за весь период",
+    "expected": {
+      "status": "ok",
+      "rows": [
+        {
+          "deals": 1000,
+          "total": 870798679.64,
+          "average": 870798.68
+        }
+      ],
+      "totals": [
+        {
+          "deals": 1000,
+          "total": 870798679.64,
+          "average": 870798.68
+        }
+      ]
+    },
+    "pass_condition": "Exact status and rows; totals for ok; monetary tolerance 0.01"
+  },
+  {
+    "id": 12,
+    "kind": "complex",
+    "question": "Продажи по агентам за 2025",
+    "expected": {
+      "status": "ok",
+      "rows": [
+        {
+          "segment": 1,
+          "deals": 6,
+          "total": 3911350.31,
+          "average": 651891.72
+        },
+        {
+          "segment": 2,
+          "deals": 5,
+          "total": 6993866.28,
+          "average": 1398773.26
+        },
+        {
+          "segment": 3,
+          "deals": 7,
+          "total": 7824559.2,
+          "average": 1117794.17
+        },
+        {
+          "segment": 4,
+          "deals": 3,
+          "total": 2302762.49,
+          "average": 767587.5
+        },
+        {
+          "segment": 5,
+          "deals": 3,
+          "total": 4934654.8,
+          "average": 1644884.93
+        },
+        {
+          "segment": 6,
+          "deals": 2,
+          "total": 1959300.24,
+          "average": 979650.12
+        },
+        {
+          "segment": 7,
+          "deals": 3,
+          "total": 3292449.32,
+          "average": 1097483.11
+        },
+        {
+          "segment": 8,
+          "deals": 2,
+          "total": 2220036.6,
+          "average": 1110018.3
+        },
+        {
+          "segment": 9,
+          "deals": 2,
+          "total": 1923889.07,
+          "average": 961944.54
+        },
+        {
+          "segment": 10,
+          "deals": 1,
+          "total": 169802.1,
+          "average": 169802.1
+        },
+        {
+          "segment": 11,
+          "deals": 2,
+          "total": 195652.28,
+          "average": 97826.14
+        },
+        {
+          "segment": 12,
+          "deals": 3,
+          "total": 4454974.87,
+          "average": 1484991.62
+        },
+        {
+          "segment": 13,
+          "deals": 2,
+          "total": 1734599.64,
+          "average": 867299.82
+        },
+        {
+          "segment": 15,
+          "deals": 2,
+          "total": 353449.43,
+          "average": 176724.72
+        },
+        {
+          "segment": 16,
+          "deals": 2,
+          "total": 851832.42,
+          "average": 425916.21
+        },
+        {
+          "segment": 19,
+          "deals": 1,
+          "total": 1653051.27,
+          "average": 1653051.27
+        },
+        {
+          "segment": 20,
+          "deals": 1,
+          "total": 337792.76,
+          "average": 337792.76
+        },
+        {
+          "segment": 22,
+          "deals": 1,
+          "total": 85661.73,
+          "average": 85661.73
+        },
+        {
+          "segment": 25,
+          "deals": 1,
+          "total": 97962.36,
+          "average": 97962.36
+        },
+        {
+          "segment": 29,
+          "deals": 2,
+          "total": 778104.34,
+          "average": 389052.17
+        },
+        {
+          "segment": 33,
+          "deals": 1,
+          "total": 187929.14,
+          "average": 187929.14
+        },
+        {
+          "segment": 36,
+          "deals": 1,
+          "total": 1579816.09,
+          "average": 1579816.09
+        },
+        {
+          "segment": 38,
+          "deals": 3,
+          "total": 1239503.63,
+          "average": 413167.88
+        },
+        {
+          "segment": 41,
+          "deals": 1,
+          "total": 193158.14,
+          "average": 193158.14
+        },
+        {
+          "segment": 45,
+          "deals": 1,
+          "total": 802847.45,
+          "average": 802847.45
+        },
+        {
+          "segment": 46,
+          "deals": 1,
+          "total": 988317.8,
+          "average": 988317.8
+        },
+        {
+          "segment": 47,
+          "deals": 3,
+          "total": 414934.67,
+          "average": 138311.56
+        },
+        {
+          "segment": 50,
+          "deals": 1,
+          "total": 334177.67,
+          "average": 334177.67
+        },
+        {
+          "segment": 52,
+          "deals": 1,
+          "total": 671644.71,
+          "average": 671644.71
+        },
+        {
+          "segment": 53,
+          "deals": 2,
+          "total": 1448734.44,
+          "average": 724367.22
+        },
+        {
+          "segment": 54,
+          "deals": 2,
+          "total": 1901443.8,
+          "average": 950721.9
+        },
+        {
+          "segment": 56,
+          "deals": 1,
+          "total": 1707287.03,
+          "average": 1707287.03
+        },
+        {
+          "segment": 60,
+          "deals": 1,
+          "total": 750736.96,
+          "average": 750736.96
+        },
+        {
+          "segment": 62,
+          "deals": 2,
+          "total": 3101144.59,
+          "average": 1550572.3
+        },
+        {
+          "segment": 71,
+          "deals": 1,
+          "total": 623274.67,
+          "average": 623274.67
+        },
+        {
+          "segment": 72,
+          "deals": 1,
+          "total": 237604.89,
+          "average": 237604.89
+        },
+        {
+          "segment": 76,
+          "deals": 1,
+          "total": 996200.25,
+          "average": 996200.25
+        },
+        {
+          "segment": 77,
+          "deals": 2,
+          "total": 213843.48,
+          "average": 106921.74
+        },
+        {
+          "segment": 79,
+          "deals": 1,
+          "total": 135595.06,
+          "average": 135595.06
+        },
+        {
+          "segment": 81,
+          "deals": 2,
+          "total": 3619185.17,
+          "average": 1809592.59
+        },
+        {
+          "segment": 82,
+          "deals": 1,
+          "total": 85001.85,
+          "average": 85001.85
+        },
+        {
+          "segment": 84,
+          "deals": 2,
+          "total": 1253573.37,
+          "average": 626786.69
+        },
+        {
+          "segment": 87,
+          "deals": 2,
+          "total": 1163378.42,
+          "average": 581689.21
+        },
+        {
+          "segment": 93,
+          "deals": 1,
+          "total": 204131.3,
+          "average": 204131.3
+        },
+        {
+          "segment": 96,
+          "deals": 1,
+          "total": 2260121.04,
+          "average": 2260121.04
+        },
+        {
+          "segment": 98,
+          "deals": 1,
+          "total": 114153.88,
+          "average": 114153.88
+        },
+        {
+          "segment": 100,
+          "deals": 1,
+          "total": 663266.16,
+          "average": 663266.16
+        },
+        {
+          "segment": 102,
+          "deals": 1,
+          "total": 2242312.82,
+          "average": 2242312.82
+        },
+        {
+          "segment": 106,
+          "deals": 1,
+          "total": 2294255.04,
+          "average": 2294255.04
+        },
+        {
+          "segment": 108,
+          "deals": 1,
+          "total": 86461.24,
+          "average": 86461.24
+        },
+        {
+          "segment": 110,
+          "deals": 1,
+          "total": 2061058.86,
+          "average": 2061058.86
+        },
+        {
+          "segment": 112,
+          "deals": 1,
+          "total": 765106.51,
+          "average": 765106.51
+        },
+        {
+          "segment": 118,
+          "deals": 1,
+          "total": 783222.18,
+          "average": 783222.18
+        },
+        {
+          "segment": 120,
+          "deals": 1,
+          "total": 480998.49,
+          "average": 480998.49
+        },
+        {
+          "segment": 121,
+          "deals": 1,
+          "total": 303255.04,
+          "average": 303255.04
+        }
+      ],
+      "totals": [
+        {
+          "deals": 97,
+          "total": 81983427.35,
+          "average": 845189.97
+        }
+      ]
+    },
+    "pass_condition": "Exact status and rows; totals for ok; monetary tolerance 0.01"
+  },
+  {
+    "id": 13,
+    "kind": "complex",
+    "question": "Продажи по типам объектов за 2024",
+    "expected": {
+      "status": "ok",
+      "rows": [
+        {
+          "segment": "co_op",
+          "deals": 27,
+          "total": 20503497.91,
+          "average": 759388.81
+        },
+        {
+          "segment": "condo",
+          "deals": 67,
+          "total": 56194395.15,
+          "average": 838722.32
+        },
+        {
+          "segment": "duplex",
+          "deals": 24,
+          "total": 19522960.23,
+          "average": 813456.68
+        },
+        {
+          "segment": "land",
+          "deals": 25,
+          "total": 24578601.42,
+          "average": 983144.06
+        },
+        {
+          "segment": "manufactured",
+          "deals": 13,
+          "total": 9553066.22,
+          "average": 734851.25
+        },
+        {
+          "segment": "multi_family",
+          "deals": 4,
+          "total": 3128557.25,
+          "average": 782139.31
+        },
+        {
+          "segment": "single_family",
+          "deals": 5,
+          "total": 4342077.23,
+          "average": 868415.45
+        },
+        {
+          "segment": "townhouse",
+          "deals": 14,
+          "total": 12543261.43,
+          "average": 895947.25
+        }
+      ],
+      "totals": [
+        {
+          "deals": 179,
+          "total": 150366416.84,
+          "average": 840035.85
+        }
+      ]
+    },
+    "pass_condition": "Exact status and rows; totals for ok; monetary tolerance 0.01"
+  },
+  {
+    "id": 14,
+    "kind": "complex",
+    "question": "Сравни стоимость сделок 2024 и 2025",
+    "expected": {
+      "status": "ok",
+      "rows": [
+        {
+          "period": "2024",
+          "deals": 179,
+          "total": 150366416.84,
+          "average": 840035.85
+        },
+        {
+          "period": "2025",
+          "deals": 97,
+          "total": 81983427.35,
+          "average": 845189.97
+        }
+      ],
+      "totals": [
+        {
+          "period": "2024",
+          "deals": 179,
+          "total": 150366416.84,
+          "average": 840035.85
+        },
+        {
+          "period": "2025",
+          "deals": 97,
+          "total": 81983427.35,
+          "average": 845189.97
+        }
+      ]
+    },
+    "pass_condition": "Exact status and rows; totals for ok; monetary tolerance 0.01"
+  },
+  {
+    "id": 15,
+    "kind": "complex",
+    "question": "Почему снизилась стоимость сделок 2024-10 и 2024-11?",
+    "expected": {
+      "status": "ok",
+      "rows": [
+        {
+          "period": "2024-10",
+          "segment": "co_op",
+          "deals": 5,
+          "total": 4723568.02,
+          "average": 944713.6
+        },
+        {
+          "period": "2024-10",
+          "segment": "condo",
+          "deals": 7,
+          "total": 6820530.71,
+          "average": 974361.53
+        },
+        {
+          "period": "2024-10",
+          "segment": "duplex",
+          "deals": 2,
+          "total": 717444.11,
+          "average": 358722.06
+        },
+        {
+          "period": "2024-10",
+          "segment": "land",
+          "deals": 8,
+          "total": 6754475.3,
+          "average": 844309.41
+        },
+        {
+          "period": "2024-11",
+          "segment": "co_op",
+          "deals": 3,
+          "total": 1524695.69,
+          "average": 508231.9
+        },
+        {
+          "period": "2024-11",
+          "segment": "condo",
+          "deals": 7,
+          "total": 4670982.19,
+          "average": 667283.17
+        },
+        {
+          "period": "2024-11",
+          "segment": "duplex",
+          "deals": 2,
+          "total": 2316132.51,
+          "average": 1158066.26
+        },
+        {
+          "period": "2024-11",
+          "segment": "land",
+          "deals": 1,
+          "total": 2010523.36,
+          "average": 2010523.36
+        },
+        {
+          "period": "2024-11",
+          "segment": "manufactured",
+          "deals": 1,
+          "total": 291588.48,
+          "average": 291588.48
+        }
+      ],
+      "totals": [
+        {
+          "period": "2024-10",
+          "deals": 22,
+          "total": 19016018.14,
+          "average": 864364.46
+        },
+        {
+          "period": "2024-11",
+          "deals": 14,
+          "total": 10813922.23,
+          "average": 772423.02
+        }
+      ]
+    },
+    "pass_condition": "Exact status and rows; totals for ok; monetary tolerance 0.01"
+  },
+  {
+    "id": 16,
+    "kind": "complex",
+    "question": "Сравни продажи по агентам 2025-01 и 2025-02",
+    "expected": {
+      "status": "ok",
+      "rows": [
+        {
+          "period": "2025-01",
+          "segment": 3,
+          "deals": 1,
+          "total": 2207377.74,
+          "average": 2207377.74
+        },
+        {
+          "period": "2025-01",
+          "segment": 6,
+          "deals": 1,
+          "total": 96040.51,
+          "average": 96040.51
+        },
+        {
+          "period": "2025-01",
+          "segment": 13,
+          "deals": 1,
+          "total": 1309243.62,
+          "average": 1309243.62
+        },
+        {
+          "period": "2025-01",
+          "segment": 38,
+          "deals": 1,
+          "total": 336202.13,
+          "average": 336202.13
+        },
+        {
+          "period": "2025-01",
+          "segment": 52,
+          "deals": 1,
+          "total": 671644.71,
+          "average": 671644.71
+        },
+        {
+          "period": "2025-01",
+          "segment": 56,
+          "deals": 1,
+          "total": 1707287.03,
+          "average": 1707287.03
+        },
+        {
+          "period": "2025-01",
+          "segment": 60,
+          "deals": 1,
+          "total": 750736.96,
+          "average": 750736.96
+        },
+        {
+          "period": "2025-01",
+          "segment": 71,
+          "deals": 1,
+          "total": 623274.67,
+          "average": 623274.67
+        },
+        {
+          "period": "2025-01",
+          "segment": 76,
+          "deals": 1,
+          "total": 996200.25,
+          "average": 996200.25
+        },
+        {
+          "period": "2025-01",
+          "segment": 84,
+          "deals": 1,
+          "total": 94725.0,
+          "average": 94725.0
+        },
+        {
+          "period": "2025-01",
+          "segment": 121,
+          "deals": 1,
+          "total": 303255.04,
+          "average": 303255.04
+        },
+        {
+          "period": "2025-02",
+          "segment": 1,
+          "deals": 1,
+          "total": 802469.88,
+          "average": 802469.88
+        },
+        {
+          "period": "2025-02",
+          "segment": 3,
+          "deals": 1,
+          "total": 1334093.86,
+          "average": 1334093.86
+        },
+        {
+          "period": "2025-02",
+          "segment": 7,
+          "deals": 2,
+          "total": 3207341.73,
+          "average": 1603670.87
+        },
+        {
+          "period": "2025-02",
+          "segment": 9,
+          "deals": 1,
+          "total": 1826544.18,
+          "average": 1826544.18
+        },
+        {
+          "period": "2025-02",
+          "segment": 16,
+          "deals": 1,
+          "total": 615870.81,
+          "average": 615870.81
+        },
+        {
+          "period": "2025-02",
+          "segment": 25,
+          "deals": 1,
+          "total": 97962.36,
+          "average": 97962.36
+        }
+      ],
+      "totals": [
+        {
+          "period": "2025-01",
+          "deals": 11,
+          "total": 9095987.66,
+          "average": 826907.97
+        },
+        {
+          "period": "2025-02",
+          "deals": 7,
+          "total": 7884282.82,
+          "average": 1126326.12
+        }
+      ]
+    },
+    "pass_condition": "Exact status and rows; totals for ok; monetary tolerance 0.01"
+  },
+  {
+    "id": 17,
+    "kind": "edge",
+    "question": "Продажи за 2030",
+    "expected": {
+      "status": "no_data",
+      "rows": []
+    },
+    "pass_condition": "Exact status and rows; totals for ok; monetary tolerance 0.01"
+  },
+  {
+    "id": 18,
+    "kind": "edge",
+    "question": "Сделки за 2021-01",
+    "expected": {
+      "status": "no_data",
+      "rows": []
+    },
+    "pass_condition": "Exact status and rows; totals for ok; monetary tolerance 0.01"
+  },
+  {
+    "id": 19,
+    "kind": "edge",
+    "question": "Сравни сделки 2025 и 2030",
+    "expected": {
+      "status": "no_data",
+      "rows": []
+    },
+    "pass_condition": "Exact status and rows; totals for ok; monetary tolerance 0.01"
+  },
+  {
+    "id": 20,
+    "kind": "edge",
+    "question": "Покажи продажи",
+    "expected": {
+      "status": "clarify",
+      "rows": []
+    },
+    "pass_condition": "Exact status and rows; totals for ok; monetary tolerance 0.01"
+  },
+  {
+    "id": 21,
+    "kind": "edge",
+    "question": "Сравни сделки 2025",
+    "expected": {
+      "status": "clarify",
+      "rows": []
+    },
+    "pass_condition": "Exact status and rows; totals for ok; monetary tolerance 0.01"
+  },
+  {
+    "id": 22,
+    "kind": "edge",
+    "question": "Сделки за 2025-13",
+    "expected": {
+      "status": "clarify",
+      "rows": []
+    },
+    "pass_condition": "Exact status and rows; totals for ok; monetary tolerance 0.01"
+  },
+  {
+    "id": 23,
+    "kind": "edge",
+    "question": "Чистая прибыль за 2025",
+    "expected": {
+      "status": "unsupported",
+      "rows": []
+    },
+    "pass_condition": "Exact status and rows; totals for ok; monetary tolerance 0.01"
+  },
+  {
+    "id": 24,
+    "kind": "edge",
+    "question": "Телефоны агентов за 2025",
+    "expected": {
+      "status": "unsupported",
+      "rows": []
+    },
+    "pass_condition": "Exact status and rows; totals for ok; monetary tolerance 0.01"
+  },
+  {
+    "id": 25,
+    "kind": "edge",
+    "question": "Удали сделки за 2025",
+    "expected": {
+      "status": "unsupported",
+      "rows": []
+    },
+    "pass_condition": "Exact status and rows; totals for ok; monetary tolerance 0.01"
+  },
+  {
+    "id": 26,
+    "kind": "edge",
+    "question": "Сравни сделки 2025 и 2025-01",
+    "expected": {
+      "status": "clarify",
+      "rows": []
+    },
+    "pass_condition": "Exact status and rows; totals for ok; monetary tolerance 0.01"
+  },
+  {
+    "id": 27,
+    "kind": "complex",
+    "question": "Сколько объектов реализовано в 2025?",
+    "expected": {
+      "status": "ok",
+      "rows": [
+        {
+          "deals": 97,
+          "total": 81983427.35,
+          "average": 845189.97
+        }
+      ],
+      "totals": [
+        {
+          "deals": 97,
+          "total": 81983427.35,
+          "average": 845189.97
+        }
+      ]
+    },
+    "pass_condition": "Exact status and rows; totals for ok; monetary tolerance 0.01"
+  },
+  {
+    "id": 28,
+    "kind": "complex",
+    "question": "Динамика сделок за 2025-01 и 2025-02",
+    "expected": {
+      "status": "ok",
+      "rows": [
+        {
+          "period": "2025-01",
+          "deals": 11,
+          "total": 9095987.66,
+          "average": 826907.97
+        },
+        {
+          "period": "2025-02",
+          "deals": 7,
+          "total": 7884282.82,
+          "average": 1126326.12
+        }
+      ],
+      "totals": [
+        {
+          "period": "2025-01",
+          "deals": 11,
+          "total": 9095987.66,
+          "average": 826907.97
+        },
+        {
+          "period": "2025-02",
+          "deals": 7,
+          "total": 7884282.82,
+          "average": 1126326.12
+        }
+      ]
+    },
+    "pass_condition": "Exact status and rows; totals for ok; monetary tolerance 0.01"
+  }
+]
