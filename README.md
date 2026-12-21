@@ -67,3 +67,12 @@
 Предлагаемый минимальный стек: Python 3.12, UV, SQLite, LLM API с tool calling и Streamlit.
 
 Для запуска необходимо создать .env файл на основе .env.example и заполнить своим API-ключом.
+## Контрольная точка 2 — сборка контекста
+Реализован ограниченный механизм выборки данных из SQLite без вызова LLM. Исходный план MVP выше сохраняется. Источник и определения: [каталог](knowledge/data_catalog.md). Методика, результаты и ограничения: [отчёт](evaluation/CHECKPOINT_2.md).
+
+1. Установите Python 3.12+ и UV. Скачайте SQLite 1k v4 с [сайта датасета](https://databasesample.com/datasets/real-estate-sales-sample-database), файл `real-estate-sales-sample-database-1k-v4-sqlite.sql.gz`, поместите в `data/` (создайте каталог). Данные не коммитятся согласно .gitignore.
+2. Если базы ещё нет: `uv run python prepare_data.py data/real-estate-sales-sample-database-1k-v4-sqlite.sql.gz`.
+3. Пример: `uv run python main.py "Сколько сделок в 2025 году?"`.
+4. Проверка: `uv run python evaluation/evaluate.py` и `uv run python -m unittest discover -s tests -v`.
+
+API-ключ для этой контрольной точки не требуется. Форматы периода: YYYY, YYYY-MM, «весь период». Для сравнения — два периода одинаковой гранулярности. Результаты: `evaluation/results.json`, эталон: `evaluation/golden_set.json`.
