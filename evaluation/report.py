@@ -6,7 +6,8 @@ from collections import Counter
 from math import floor
 from pathlib import Path
 
-from evaluation.benchmark import CASES, CLAUDE, DIR, MODELS, OSS, totals, call_price
+from evaluation.benchmark import CASES, CLAUDE, DIR, MODELS, OSS, call_price, totals
+from evaluation.check import BY_ID, verdict
 
 LOAD = 220
 HOURS = 22 * 8
@@ -126,6 +127,14 @@ def generate(log, out):
         if pair not in expected:
             raise ValueError(f"Повтор или неизвестный запуск {pair}")
         expected.remove(pair)
+        evidence = r.get("evidence")
+        if (
+            not evidence
+            or r["status"] == "pending"
+            or r["status"] != verdict(BY_ID[r["id"]], evidence)
+            or len(evidence["queries"]) != r["sql_calls"]
+        ):
+            raise ValueError(f"Проверьте оценку и SQL для {pair}")
         for call in r["calls"]:
             if call_price(call.copy()) != call["usd"]:
                 raise ValueError(f"Стоимость вызова не совпадает с источником {pair}")
@@ -180,16 +189,85 @@ def generate(log, out):
         missing = [i for m, i in sorted(expected) if m == model]
         calls = [c for r in rows for c in r["calls"]]
         providers = Counter(c["provider"] or "не указан" for c in calls)
+        sql_count = sum(r["sql_calls"] for r in rows)
+        repairs = sum("error" in q for r in rows for q in r["evidence"]["queries"])
         detail += [
             "",
+            f"Попыток SQL — {sql_count}, из них с ошибками — {repairs}.",
             "Нерешённые задачи — " + (", ".join(failures) or "нет") + ".",
             f"Пропущенные ID — {missing or 'нет'}. Вызовов — {len(calls)}. "
             f"Без стоимости — {sum(c['usd'] is None for c in calls)}. "
             f"Без данных о чтении кэша — {sum(c['cached'] is None for c in calls)}.",
             "Маршруты — " + ", ".join(f"{p} ({n})" for p, n in providers.items()) + ".",
         ]
+    lines += [
+        "",
+        "## Решения по типам вопросов",
+        "",
+        "| API | Типовые | Сложные | Граничные |",
+        "|---|---:|---:|---:|",
+    ]
+    for model in MODELS:
+        counts = []
+        for kind in ("typical", "complex", "edge"):
+            group = [
+                r
+                for r in records
+                if r["model"] == model and BY_ID[r["id"]]["kind"] == kind
+            ]
+            counts.append(f"{sum(r['status'] == 'ok' for r in group)}/{len(group)}")
+        lines.append("| " + LABEL[model] + " | " + " | ".join(counts) + " |")
     lines += detail
+    audit = [
+        "# Проверка ответов",
+        "",
+        "Решения по [критериям](RUBRIC.md). Полные таблицы и затраты доступны в [журнале](runs.jsonl).",
+    ]
+    for row in sorted(records, key=lambda r: (r["id"], r["model"])):
+        ev = row["evidence"]
+        audit.extend(
+            [
+                "",
+                f"## №{row['id']} · {LABEL[row['model']]} · {row['status']}",
+                "",
+                BY_ID[row["id"]]["question"],
+                "",
+            ]
+        )
+        for q in ev["queries"]:
+            audit.extend(
+                [q.get("hypothesis") or "SQL", "", "```sql", q["sql"], "```", ""]
+            )
+            if "rows" in q:
+                audit.extend(["<details><summary>Результат SQLite</summary>", ""])
+                if q["rows"]:
+                    columns = list(q["rows"][0])
+                    audit.extend(
+                        ["| " + " | ".join(columns) + " |", "|" + "---|" * len(columns)]
+                    )
+                    for record in q["rows"]:
+                        audit.append(
+                            "| "
+                            + " | ".join(
+                                str(record[col]) if record[col] is not None else "NULL"
+                                for col in columns
+                            )
+                            + " |"
+                        )
+                else:
+                    audit.append("Нет строк.")
+                audit.extend(["", "</details>", ""])
+            if "error" in q:
+                audit.extend(["Ошибка инструмента — " + q["error"], ""])
+        audit.extend(
+            [
+                "> " + (ev["answer"] or "Ответ отсутствует").replace("\n", "\n> "),
+                "",
+                "**Оценка** — " + ev["reason"],
+            ]
+        )
     out.mkdir(exist_ok=True, parents=True)
+    (out / "answers.md").write_text("\n".join(audit) + "\n", encoding="utf-8")
     if machine and not expected and len(prices) == len(MODELS):
         seconds, capacity, var = machine
         chart(prices, capacity, var, out / "cost.svg")

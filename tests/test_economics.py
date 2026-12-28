@@ -1,4 +1,5 @@
 import json
+import sqlite3
 import tempfile
 import unittest
 from pathlib import Path
@@ -6,7 +7,9 @@ from unittest.mock import patch
 from xml.etree import ElementTree
 
 from evaluation.benchmark import CASES, DIR, OSS, run, tariff
+from evaluation.check import BY_ID, check, reviewed, verdict
 from evaluation.report import generate, quantile, server, summarize
+from src.analyst import analyze, query
 
 
 def response(status="ok", text="273 сделки"):
@@ -23,24 +26,46 @@ def response(status="ok", text="273 сделки"):
     )
 
 
+SQL = """SELECT COUNT(*) AS deals, ROUND(SUM(sale_price),2) AS total,
+ROUND(AVG(sale_price),2) AS average FROM transactions"""
+
+
+def sql_response(sql):
+    code, data = response()
+    data["choices"][0]["message"]["content"] = json.dumps(dict(status="sql", sql=sql))
+    return code, data
+
+
 class Economics(unittest.TestCase):
     def test_pipeline(self):
         def send(body, key):
             self.assertNotIn("queries", body["messages"][1]["content"])
             self.assertNotIn("expected", str(body))
+            if len(body["messages"]) == 2:
+                self.assertNotIn("273", str(body))
+                return sql_response(SQL + " WHERE substr(transaction_date,1,4)='2021'")
+            self.assertIn("273", body["messages"][-1]["content"])
             return response()
 
         row, answer = run(CASES[0], OSS, "dummy", send)
-        self.assertEqual(row["status"], "ok")
-        self.assertEqual(answer["context"]["queries"][0]["rows"][0]["deals"], 273)
+        self.assertEqual(row["status"], "pending")
+        self.assertEqual(row["call_count"], 2)
+        self.assertEqual(verdict(CASES[0], answer), "pending")
+        self.assertEqual(
+            verdict(CASES[0], dict(answer, review="pass", reason="273")), "ok"
+        )
+        wrong = dict(answer, answer="500 сделок", review="fail", reason="В таблице 273")
+        self.assertEqual(verdict(CASES[0], wrong), "wrong_answer")
+        self.assertEqual(check(CASES[1], "ok", answer["queries"]), "wrong_data")
+        self.assertEqual(answer["queries"][0]["rows"][0]["deals"], 273)
         self.assertNotIn("dummy", json.dumps(row))
 
     def test_edge(self):
         for index, status, message, result in [
-            (16, "no_data", "Нет данных", "ok"),
-            (19, "clarify", "За какой период?", "ok"),
-            (19, "clarify", "За год", "invalid_answer"),
-            (27, "clarify", "Какие даты?", "context_mismatch"),
+            (16, "no_data", "Нет данных", "missing_sql"),
+            (19, "clarify", "За какой период?", "pending"),
+            (19, "clarify", "Укажите период.", "pending"),
+            (27, "clarify", "Какие даты?", "wrong_action"),
         ]:
             row, _ = run(CASES[index], OSS, "", lambda *_: response(status, message))
             self.assertEqual(row["status"], result)
@@ -69,6 +94,72 @@ class Economics(unittest.TestCase):
         self.assertIsNone(row["total"])
         self.assertIsNone(server([row], 1))
 
+    def test_readonly(self):
+        self.assertEqual(
+            query(
+                "WITH t AS (SELECT sale_price FROM transactions) "
+                + SQL.replace("FROM transactions", "FROM t")
+            )[0]["deals"],
+            1000,
+        )
+        for sql in (
+            "DELETE FROM transactions",
+            "SELECT 1; SELECT 2",
+            "PRAGMA table_info(transactions)",
+            "ATTACH DATABASE 'x' AS x",
+            "WITH t AS (SELECT 1) DELETE FROM transactions",
+            SQL + " WHERE client_id=3",
+            SQL + " WHERE readfile('x') IS NULL",
+            SQL + " WHERE load_extension('x')",
+            SQL + " WHERE EXISTS(SELECT 1 FROM agents)",
+            SQL + " GROUP BY transaction_id",
+            SQL + " WHERE EXISTS(SELECT 1 FROM sqlite_master)",
+            "SELECT * FROM transactions",
+        ):
+            with self.subTest(sql=sql), self.assertRaises((ValueError, sqlite3.Error)):
+                query(sql)
+
+    def test_repair(self):
+        replies = iter(
+            [
+                sql_response("DELETE FROM transactions"),
+                sql_response(SQL),
+                response(text="870798679,64"),
+            ]
+        )
+        row, a = run(CASES[10], OSS, "", lambda *_: next(replies))
+        self.assertEqual(
+            (row["status"], row["call_count"], row["sql_calls"]), ("pending", 3, 2)
+        )
+        self.assertIn("error", a["queries"][0])
+        row, _ = run(
+            CASES[0], OSS, "", lambda *_: sql_response("DELETE FROM transactions")
+        )
+        self.assertEqual((row["status"], row["call_count"]), ("sql_error", 2))
+
+    def test_diagnostic_limit(self):
+        status, _, trace = analyze("Почему?", lambda _: dict(status="sql", sql=SQL))
+        self.assertEqual((status, len(trace)), ("sql_limit", 3))
+        actions = iter([dict(status="sql", sql=SQL), dict(status="ok", answer="Вывод")])
+        self.assertEqual(
+            analyze("Почему?", lambda _: next(actions))[0], "missing_diagnosis"
+        )
+
+    def test_replay_measured_sql(self):
+        for file in ("runs.jsonl", "diagnosis_initial.jsonl"):
+            for line in (DIR / file).read_text().splitlines():
+                r = json.loads(line)
+                ev = r["evidence"]
+                self.assertEqual(r["status"], verdict(BY_ID[r["id"]], ev))
+                for item in ev["queries"]:
+                    if "rows" in item:
+                        self.assertCountEqual(query(item["sql"]), item["rows"])
+                    else:
+                        with self.assertRaises((ValueError, sqlite3.Error)):
+                            query(item["sql"])
+                for c in r["calls"]:
+                    self.assertAlmostEqual(tariff(c), c["usd"], places=12)
+
     def test_math(self):
         call = dict(
             input=324, cached=64, output=88, provider="PrimeIntellect", model=OSS
@@ -79,12 +170,29 @@ class Economics(unittest.TestCase):
         self.assertEqual(summarize([failed]), (0, 3, None))
         self.assertEqual(summarize([failed, dict(status="ok", usd=1)]), (1, 4, 4))
 
+    def test_review_is_bound_to_run(self):
+        row, answer = run(
+            CASES[19], OSS, "", lambda *_: response("clarify", "Укажите период.")
+        )
+        answer.update({k: row[k] for k in ("id", "model", "started")})
+
+        def finish():
+            return next(reviewed([json.dumps(row)], [json.dumps(answer)]))
+
+        with self.assertRaises(ValueError):
+            finish()
+        answer.update(review="pass", reason="Уточнение периода")
+        self.assertEqual(finish()["status"], "ok")
+        answer.update(started="wrong run")
+        with self.assertRaises(ValueError):
+            finish()
+
     def test_reproduce(self):
         with tempfile.TemporaryDirectory() as tmp:
             out = Path(tmp)
             generate(DIR / "runs.jsonl", out)
             ElementTree.parse(out / "cost.svg")
-            for name in ("metrics.md", "cost.svg"):
+            for name in ("metrics.md", "cost.svg", "answers.md"):
                 self.assertEqual((DIR / name).read_bytes(), (out / name).read_bytes())
             duplicate = out / "duplicate.jsonl"
             duplicate.write_text((DIR / "runs.jsonl").read_text() * 2)

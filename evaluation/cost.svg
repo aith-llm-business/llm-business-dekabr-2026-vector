@@ -7,34 +7,34 @@
 <text x="82.0" y="450" text-anchor="middle">0</text>
 <path d="M82,357.6 L902,357.6" stroke="#d8dfe8" stroke-width="1" stroke-dasharray="none"/>
 <text x="70" y="362.6" text-anchor="end">13.34</text>
-<text x="246.0" y="450" text-anchor="middle">4026</text>
-<path d="M82,291.2 L902,291.2" stroke="#d8dfe8" stroke-width="1" stroke-dasharray="none"/>
-<text x="70" y="296.2" text-anchor="end">26.68</text>
-<text x="410.0" y="450" text-anchor="middle">8052</text>
-<path d="M82,224.79999999999998 L902,224.79999999999998" stroke="#d8dfe8" stroke-width="1" stroke-dasharray="none"/>
-<text x="70" y="229.79999999999998" text-anchor="end">40.02</text>
-<text x="574.0" y="450" text-anchor="middle">12077</text>
-<path d="M82,158.39999999999998 L902,158.39999999999998" stroke="#d8dfe8" stroke-width="1" stroke-dasharray="none"/>
-<text x="70" y="163.39999999999998" text-anchor="end">53.36</text>
-<text x="738.0" y="450" text-anchor="middle">16103</text>
+<text x="246.00000000000003" y="450" text-anchor="middle">863</text>
+<path d="M82,291.20000000000005 L902,291.20000000000005" stroke="#d8dfe8" stroke-width="1" stroke-dasharray="none"/>
+<text x="70" y="296.20000000000005" text-anchor="end">26.68</text>
+<text x="410.00000000000006" y="450" text-anchor="middle">1727</text>
+<path d="M82,224.80000000000004 L902,224.80000000000004" stroke="#d8dfe8" stroke-width="1" stroke-dasharray="none"/>
+<text x="70" y="229.80000000000004" text-anchor="end">40.02</text>
+<text x="574.0" y="450" text-anchor="middle">2590</text>
+<path d="M82,158.40000000000003 L902,158.40000000000003" stroke="#d8dfe8" stroke-width="1" stroke-dasharray="none"/>
+<text x="70" y="163.40000000000003" text-anchor="end">53.36</text>
+<text x="738.0000000000001" y="450" text-anchor="middle">3453</text>
 <path d="M82,92.0 L902,92.0" stroke="#d8dfe8" stroke-width="1" stroke-dasharray="none"/>
 <text x="70" y="97.0" text-anchor="end">66.70</text>
-<text x="902.0" y="450" text-anchor="middle">20129</text>
+<text x="902.0" y="450" text-anchor="middle">4317</text>
 <text x="490" y="493" text-anchor="middle">Решённые задачи за месяц</text>
-<path d="M90.9621760401887,85 L90.9621760401887,424" stroke="#65758c" stroke-width="1.5" stroke-dasharray="6 5"/>
-<text x="90.9621760401887" y="76" text-anchor="start">Пилот · 220</text>
+<path d="M123.79060221091746,85 L123.79060221091746,424" stroke="#65758c" stroke-width="1.5" stroke-dasharray="6 5"/>
+<text x="123.79060221091746" y="76" text-anchor="start">Пилот · 220</text>
 <path d="M841.2592592592592,85 L841.2592592592592,424" stroke="#65758c" stroke-width="1.5" stroke-dasharray="6 5"/>
-<text x="841.2592592592592" y="76" text-anchor="end">Предел · 18638</text>
+<text x="841.2592592592592" y="76" text-anchor="end">Предел · 3997</text>
 <path d="M292,25 L316,25" stroke="#007665" stroke-width="4" stroke-dasharray="none"/>
 <text x="324" y="30" text-anchor="start">GPT-OSS 20B API</text>
-<path d="M82.0,424.0 L902.0,408.88970026463926" stroke="#007665" stroke-width="3" stroke-dasharray="none"/>
+<path d="M82.0,424.0 L902.0,413.32619063860517" stroke="#007665" stroke-width="3" stroke-dasharray="none"/>
 <path d="M505,25 L529,25" stroke="#5d48cd" stroke-width="4" stroke-dasharray="none"/>
 <text x="537" y="30" text-anchor="start">Claude Haiku 5.5 API</text>
-<path d="M82.0,424.0 L902.0,397.1379571891835" stroke="#5d48cd" stroke-width="3" stroke-dasharray="none"/>
+<path d="M82.0,424.0 L902.0,411.3388467090879" stroke="#5d48cd" stroke-width="3" stroke-dasharray="none"/>
 <path d="M718,25 L742,25" stroke="#b54a16" stroke-width="4" stroke-dasharray="none"/>
 <text x="750" y="30" text-anchor="start">Mac mini · OSS</text>
-<path d="M82.0,130.19952477545445 L841.2592592592592,127.57142857142856" stroke="#b54a16" stroke-width="3" stroke-dasharray="none"/>
+<path d="M82.0,130.19951712322887 L841.2592592592592,127.57142857142861" stroke="#b54a16" stroke-width="3" stroke-dasharray="none"/>
 <text x="490" y="229" text-anchor="middle">До предела мощности обе модели по API дешевле сервера</text>
-<text x="490" y="257" text-anchor="middle">При 18638 решениях в месяц, USD</text>
-<text x="490" y="282" text-anchor="middle">GPT-OSS 2.81   ·   Claude 5.00   ·   Сервер 59.55</text>
+<text x="490" y="257" text-anchor="middle">При 3997 решениях в месяц, USD</text>
+<text x="490" y="282" text-anchor="middle">GPT-OSS 1.99   ·   Claude 2.36   ·   Сервер 59.55</text>
 </g></svg>
