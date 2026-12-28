@@ -6,17 +6,9 @@ from collections import Counter
 from math import floor
 from pathlib import Path
 
-from evaluation.benchmark import (
-    CASES,
-    DIR,
-    HAIKU,
-    MODELS,
-    OSS,
-    SONNET,
-    call_price,
-    totals,
-)
-from evaluation.check import BY_ID, verdict
+from evaluation.benchmark import DIR
+from evaluation.check import BY_ID, CASES, verdict
+from src.service import HAIKU, MODELS, OSS, SONNET, call_price, route, totals
 
 LOAD = 220
 HOURS = 22 * 8
@@ -40,6 +32,53 @@ def summarize(rows):
     total = sum(costs) if len(costs) == len(rows) else None
     unit = total / solved if solved and total is not None else None
     return solved, total, unit
+
+
+def hybrid_summary(records):
+    """Retrospective selection only. Never count these as additional paid runs."""
+    index = {(r["model"], r["id"]): r for r in records}
+    decisions = [(case, *route(case["question"])) for case in CASES]
+    if any((m, case["id"]) not in index for case, m, _ in decisions):
+        return []
+    chosen = [index[m, case["id"]] for case, m, _ in decisions]
+    lines = [
+        "",
+        "## Гибридный выбор Claude по вопросу",
+        "",
+        "Расчёт по сохранённым ответам без новых вызовов. Правила разработаны на знакомых вопросах. Время подбора модели не измерялось. В расчёт входят все вызовы выбранного запуска, включая ошибки.",
+        "",
+        "| Стратегия | Решено | p50, с | p95, с | Набор, USD | На решение, USD | В месяц, USD |",
+        "|---|---:|---:|---:|---:|---:|---:|",
+    ]
+    for m in (HAIKU, SONNET, None):
+        rows = [r for r in records if r["model"] == m] if m else chosen
+        if len(rows) != len(CASES):
+            continue
+        solved, total, unit = summarize(rows)
+        if unit is None:
+            continue
+        times = [r["seconds"] for r in rows]
+        label = LABEL[m] if m else "Гибрид"
+        lines.append(
+            f"| {label} | {solved}/{len(rows)} | {quantile(times, 0.5):.3f} | {quantile(times, 0.95):.3f} | {total:.8f} | {unit:.8f} | {unit * LOAD:.4f} |"
+        )
+    counts = Counter(r["model"] for r in chosen)
+    lines.extend(
+        [
+            "",
+            f"Haiku выбрана для {counts[HAIKU]} вопросов, Sonnet для {counts[SONNET]}.",
+            "",
+            "<details><summary>Выбор по каждому вопросу</summary>",
+            "",
+            "| Вопрос | Модель | Правило | Исход |",
+            "|---|---|---|---|",
+        ]
+    )
+    for (case, m, reason), r in zip(decisions, chosen, strict=True):
+        lines.append(
+            f"| {case['id']}. {case['question']} | {LABEL[m]} | {reason} | {r['status']} |"
+        )
+    return lines + ["", "</details>"]
 
 
 def server(rows, solved):
@@ -230,6 +269,7 @@ def generate(log, out):
             ]
             counts.append(f"{sum(r['status'] == 'ok' for r in group)}/{len(group)}")
         lines.append("| " + LABEL[model] + " | " + " | ".join(counts) + " |")
+    lines += hybrid_summary(records)
     lines += detail
     audit = [
         "# Проверка ответов",

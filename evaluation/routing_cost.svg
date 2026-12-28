@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 226">
+<rect width="820" height="226" fill="#fafbfc"/>
+<g font-family="Arial,sans-serif" fill="#16293a" font-size="16">
+<text x="20" y="32" font-weight="bold">Бюджет на 220 решений за месяц, USD</text>
+<text x="20" y="75">Только Sonnet</text>
+<rect x="190" y="55" width="500.00" height="28" fill="#346ba2" rx="3"/>
+<text x="710" y="75">1.7834</text>
+<text x="20" y="130">Роутер</text>
+<rect x="190" y="110" width="181.33" height="28" fill="#00785e" rx="3"/>
+<text x="710" y="130">0.6467</text>
+<text x="20" y="185">С эскалацией</text>
+<rect x="190" y="165" width="270.21" height="28" fill="#8754b1" rx="3"/>
+<text x="710" y="185">0.9638</text>
+</g></svg>

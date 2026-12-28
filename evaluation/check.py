@@ -54,7 +54,9 @@ def check(case, response, trace):
         return response
     if response != expected["status"]:
         return "wrong_action"
-    results = [normalize(t["rows"], case["question"]) for t in trace if "rows" in t]
+    # For natural month names the new reference carries canonical periods.
+    scope = " ".join(case["periods"]) if "periods" in case else case["question"]
+    results = [normalize(t["rows"], scope) for t in trace if "rows" in t]
     if response in ("clarify", "unsupported"):
         return "sql_unneeded" if trace else "pending"
     if not results:

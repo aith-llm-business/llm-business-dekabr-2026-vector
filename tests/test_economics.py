@@ -6,10 +6,11 @@ from pathlib import Path
 from unittest.mock import patch
 from xml.etree import ElementTree
 
-from evaluation.benchmark import CASES, DIR, MODELS, OSS, SONNET, run, tariff
+from evaluation.benchmark import CASES, DIR, run
 from evaluation.check import BY_ID, check, reviewed, verdict
 from evaluation.report import generate, quantile, server, summarize
 from src.analyst import analyze, query
+from src.service import HAIKU, MODELS, OSS, SONNET, execute, route, tariff
 
 
 def response(status="ok", text="273 сделки"):
@@ -37,6 +38,45 @@ def sql_response(sql):
 
 
 class Economics(unittest.TestCase):
+    def test_route(self):
+        for question, model in [
+            ("Сколько продаж в 2023?", HAIKU),
+            ("Средняя цена квартиры в 2024-06", HAIKU),
+            ("Сравни 2024 и 2024-05", HAIKU),
+            ("Какая прибыль у агентства по годам?", HAIKU),
+            ("Сравни вырученные суммы продажи объектов", SONNET),
+            ("ПРОДАЖИ   ПО АГЕНТАМ за 2022", SONNET),
+            ("Покажи продажи за 2021 и 2022", SONNET),
+            ("Почему снизились цены?", SONNET),
+            ("Кто лучший агент по продажам?", SONNET),
+        ]:
+            with self.subTest(question=question):
+                self.assertEqual(route(question)[0], model)
+
+    def test_hybrid_stays_on_model(self):
+        for question, model in [
+            ("Сколько сделок за весь период?", HAIKU),
+            ("Продажи по агентам за весь период", SONNET),
+        ]:
+            selected = []
+            replies = iter(
+                [
+                    sql_response("DELETE FROM transactions"),
+                    sql_response(SQL),
+                    response(text="1000 сделок"),
+                ]
+            )
+
+            def send(body, key):
+                selected.append(body["model"])
+                return next(replies)
+
+            result = execute(question, "dummy", send=send)
+            self.assertEqual(selected, [model] * 3)
+            self.assertEqual(result["action"], "ok")
+            self.assertEqual(result["model"], model)
+            self.assertEqual(result["usd"], 0.003)
+
     def test_pipeline(self):
         def send(body, key):
             self.assertNotIn("queries", body["messages"][1]["content"])
@@ -70,7 +110,7 @@ class Economics(unittest.TestCase):
             row, _ = run(CASES[index], OSS, "", lambda *_: response(status, message))
             self.assertEqual(row["status"], result)
 
-    @patch("evaluation.benchmark.time.sleep")
+    @patch("src.service.time.sleep")
     def test_retry(self, sleep):
         replies = iter(
             [
@@ -85,7 +125,7 @@ class Economics(unittest.TestCase):
         self.assertEqual((row["call_count"], row["total"], row["usd"]), (2, 132, 0.003))
         sleep.assert_called_once_with(1)
 
-    @patch("evaluation.benchmark.time.sleep")
+    @patch("src.service.time.sleep")
     def test_missing(self, sleep):
         row, _ = run(CASES[0], OSS, "", lambda *_: (503, {}))
         self.assertEqual(row["status"], "api_error")
