@@ -1,0 +1,1377 @@
+[
+  {
+    "id": 101,
+    "kind": "typical",
+    "question": "Сколько продаж зарегистрировали в 2023-04?",
+    "target": "число сделок",
+    "periods": [
+      "2023-04"
+    ],
+    "expected": {
+      "status": "ok",
+      "rows": [
+        {
+          "deals": 11,
+          "total": 7814859.3,
+          "average": 710441.75
+        }
+      ],
+      "totals": [
+        {
+          "deals": 11,
+          "total": 7814859.3,
+          "average": 710441.75
+        }
+      ]
+    }
+  },
+  {
+    "id": 102,
+    "kind": "typical",
+    "question": "За март 2022 сколько стоил проданный объект в среднем?",
+    "target": "средняя",
+    "periods": [
+      "2022-03"
+    ],
+    "expected": {
+      "status": "ok",
+      "rows": [
+        {
+          "deals": 29,
+          "total": 25646604.41,
+          "average": 884365.67
+        }
+      ],
+      "totals": [
+        {
+          "deals": 29,
+          "total": 25646604.41,
+          "average": 884365.67
+        }
+      ]
+    }
+  },
+  {
+    "id": 103,
+    "kind": "typical",
+    "question": "Во сколько суммарно оценены продажи за 2024-06?",
+    "target": "сумма",
+    "periods": [
+      "2024-06"
+    ],
+    "expected": {
+      "status": "ok",
+      "rows": [
+        {
+          "deals": 10,
+          "total": 6566207.21,
+          "average": 656620.72
+        }
+      ],
+      "totals": [
+        {
+          "deals": 10,
+          "total": 6566207.21,
+          "average": 656620.72
+        }
+      ]
+    }
+  },
+  {
+    "id": 104,
+    "kind": "typical",
+    "question": "За 2022 год назови среднюю стоимость одной закрытой сделки.",
+    "target": "средняя",
+    "periods": [
+      "2022"
+    ],
+    "expected": {
+      "status": "ok",
+      "rows": [
+        {
+          "deals": 236,
+          "total": 215930427.96,
+          "average": 914959.44
+        }
+      ],
+      "totals": [
+        {
+          "deals": 236,
+          "total": 215930427.96,
+          "average": 914959.44
+        }
+      ]
+    }
+  },
+  {
+    "id": 105,
+    "kind": "typical",
+    "question": "Дай общее число проданных объектов за весь период базы.",
+    "target": "число сделок",
+    "periods": [],
+    "expected": {
+      "status": "ok",
+      "rows": [
+        {
+          "deals": 1000,
+          "total": 870798679.64,
+          "average": 870798.68
+        }
+      ],
+      "totals": [
+        {
+          "deals": 1000,
+          "total": 870798679.64,
+          "average": 870798.68
+        }
+      ]
+    }
+  },
+  {
+    "id": 106,
+    "kind": "typical",
+    "question": "Сколько всего заплатили за проданные объекты в декабре 2023 года?",
+    "target": "сумма",
+    "periods": [
+      "2023-12"
+    ],
+    "expected": {
+      "status": "ok",
+      "rows": [
+        {
+          "deals": 28,
+          "total": 23801705.32,
+          "average": 850060.9
+        }
+      ],
+      "totals": [
+        {
+          "deals": 28,
+          "total": 23801705.32,
+          "average": 850060.9
+        }
+      ]
+    }
+  },
+  {
+    "id": 107,
+    "kind": "typical",
+    "question": "Интересует средний чек продажи за 2024-03.",
+    "target": "средняя",
+    "periods": [
+      "2024-03"
+    ],
+    "expected": {
+      "status": "ok",
+      "rows": [
+        {
+          "deals": 20,
+          "total": 18040388.59,
+          "average": 902019.43
+        }
+      ],
+      "totals": [
+        {
+          "deals": 20,
+          "total": 18040388.59,
+          "average": 902019.43
+        }
+      ]
+    }
+  },
+  {
+    "id": 108,
+    "kind": "typical",
+    "question": "Нужны количество и общая стоимость сделок в 2023-08.",
+    "target": "число и сумма",
+    "periods": [
+      "2023-08"
+    ],
+    "expected": {
+      "status": "ok",
+      "rows": [
+        {
+          "deals": 13,
+          "total": 9874172.78,
+          "average": 759551.75
+        }
+      ],
+      "totals": [
+        {
+          "deals": 13,
+          "total": 9874172.78,
+          "average": 759551.75
+        }
+      ]
+    }
+  },
+  {
+    "id": 109,
+    "kind": "typical",
+    "question": "Подскажи, много ли было продаж в мае 2022 года? Достаточно числа.",
+    "target": "число сделок",
+    "periods": [
+      "2022-05"
+    ],
+    "expected": {
+      "status": "ok",
+      "rows": [
+        {
+          "deals": 18,
+          "total": 19749973.3,
+          "average": 1097220.74
+        }
+      ],
+      "totals": [
+        {
+          "deals": 18,
+          "total": 19749973.3,
+          "average": 1097220.74
+        }
+      ]
+    }
+  },
+  {
+    "id": 110,
+    "kind": "typical",
+    "question": "Назови среднюю цену и количество продаж за 2025-03.",
+    "target": "средняя и число",
+    "periods": [
+      "2025-03"
+    ],
+    "expected": {
+      "status": "ok",
+      "rows": [
+        {
+          "deals": 7,
+          "total": 6841587.07,
+          "average": 977369.58
+        }
+      ],
+      "totals": [
+        {
+          "deals": 7,
+          "total": 6841587.07,
+          "average": 977369.58
+        }
+      ]
+    }
+  },
+  {
+    "id": 111,
+    "kind": "typical",
+    "question": "Сколько сделок пришлось на 2026-02?",
+    "target": "число сделок",
+    "periods": [
+      "2026-02"
+    ],
+    "expected": {
+      "status": "ok",
+      "rows": [
+        {
+          "deals": 17,
+          "total": 13331242.62,
+          "average": 784190.74
+        }
+      ],
+      "totals": [
+        {
+          "deals": 17,
+          "total": 13331242.62,
+          "average": 784190.74
+        }
+      ]
+    }
+  },
+  {
+    "id": 112,
+    "kind": "typical",
+    "question": "Дай итог по сумме продаж за 2023 год без разбора деталей.",
+    "target": "сумма",
+    "periods": [
+      "2023"
+    ],
+    "expected": {
+      "status": "ok",
+      "rows": [
+        {
+          "deals": 164,
+          "total": 135325084.98,
+          "average": 825152.96
+        }
+      ],
+      "totals": [
+        {
+          "deals": 164,
+          "total": 135325084.98,
+          "average": 825152.96
+        }
+      ]
+    }
+  },
+  {
+    "id": 113,
+    "kind": "complex",
+    "question": "Сопоставь 2022 и 2023 по числу проданных объектов.",
+    "target": "сравнение числа",
+    "periods": [
+      "2022",
+      "2023"
+    ],
+    "expected": {
+      "status": "ok",
+      "rows": [
+        {
+          "period": "2022",
+          "deals": 236,
+          "total": 215930427.96,
+          "average": 914959.44
+        },
+        {
+          "period": "2023",
+          "deals": 164,
+          "total": 135325084.98,
+          "average": 825152.96
+        }
+      ],
+      "totals": [
+        {
+          "period": "2022",
+          "deals": 236,
+          "total": 215930427.96,
+          "average": 914959.44
+        },
+        {
+          "period": "2023",
+          "deals": 164,
+          "total": 135325084.98,
+          "average": 825152.96
+        }
+      ]
+    }
+  },
+  {
+    "id": 114,
+    "kind": "complex",
+    "question": "Как изменилась средняя цена продажи между 2023-02 и 2023-03?",
+    "target": "сравнение средней",
+    "periods": [
+      "2023-02",
+      "2023-03"
+    ],
+    "expected": {
+      "status": "ok",
+      "rows": [
+        {
+          "period": "2023-02",
+          "deals": 5,
+          "total": 3558013.52,
+          "average": 711602.7
+        },
+        {
+          "period": "2023-03",
+          "deals": 9,
+          "total": 7645949.98,
+          "average": 849550.0
+        }
+      ],
+      "totals": [
+        {
+          "period": "2023-02",
+          "deals": 5,
+          "total": 3558013.52,
+          "average": 711602.7
+        },
+        {
+          "period": "2023-03",
+          "deals": 9,
+          "total": 7645949.98,
+          "average": 849550.0
+        }
+      ]
+    }
+  },
+  {
+    "id": 115,
+    "kind": "complex",
+    "question": "За 2022 год покажи стоимость продаж по типам недвижимости.",
+    "target": "суммы по типам",
+    "periods": [
+      "2022"
+    ],
+    "expected": {
+      "status": "ok",
+      "rows": [
+        {
+          "segment": "co_op",
+          "deals": 15,
+          "total": 18135351.77,
+          "average": 1209023.45
+        },
+        {
+          "segment": "condo",
+          "deals": 111,
+          "total": 97254164.7,
+          "average": 876163.65
+        },
+        {
+          "segment": "duplex",
+          "deals": 11,
+          "total": 12691792.87,
+          "average": 1153799.35
+        },
+        {
+          "segment": "land",
+          "deals": 7,
+          "total": 5783857.78,
+          "average": 826265.4
+        },
+        {
+          "segment": "manufactured",
+          "deals": 39,
+          "total": 32384915.79,
+          "average": 830382.46
+        },
+        {
+          "segment": "multi_family",
+          "deals": 2,
+          "total": 1719741.92,
+          "average": 859870.96
+        },
+        {
+          "segment": "single_family",
+          "deals": 21,
+          "total": 14937558.87,
+          "average": 711312.33
+        },
+        {
+          "segment": "townhouse",
+          "deals": 30,
+          "total": 33023044.26,
+          "average": 1100768.14
+        }
+      ],
+      "totals": [
+        {
+          "deals": 236,
+          "total": 215930427.96,
+          "average": 914959.44
+        }
+      ]
+    }
+  },
+  {
+    "id": 116,
+    "kind": "complex",
+    "question": "За октябрь 2023 покажи отдельной строкой каждого агента с количеством и суммой продаж. Кто продал больше всего по сумме?",
+    "target": "группы и максимум суммы",
+    "periods": [
+      "2023-10"
+    ],
+    "expected": {
+      "status": "ok",
+      "rows": [
+        {
+          "segment": 1,
+          "deals": 2,
+          "total": 1762842.19,
+          "average": 881421.1
+        },
+        {
+          "segment": 2,
+          "deals": 1,
+          "total": 100446.78,
+          "average": 100446.78
+        },
+        {
+          "segment": 5,
+          "deals": 2,
+          "total": 2283493.13,
+          "average": 1141746.57
+        },
+        {
+          "segment": 6,
+          "deals": 1,
+          "total": 1643628.63,
+          "average": 1643628.63
+        },
+        {
+          "segment": 7,
+          "deals": 2,
+          "total": 866370.59,
+          "average": 433185.3
+        },
+        {
+          "segment": 9,
+          "deals": 1,
+          "total": 100826.96,
+          "average": 100826.96
+        },
+        {
+          "segment": 10,
+          "deals": 1,
+          "total": 85013.91,
+          "average": 85013.91
+        },
+        {
+          "segment": 11,
+          "deals": 1,
+          "total": 257230.9,
+          "average": 257230.9
+        },
+        {
+          "segment": 12,
+          "deals": 1,
+          "total": 1757897.27,
+          "average": 1757897.27
+        },
+        {
+          "segment": 30,
+          "deals": 1,
+          "total": 345496.78,
+          "average": 345496.78
+        },
+        {
+          "segment": 34,
+          "deals": 1,
+          "total": 887451.12,
+          "average": 887451.12
+        },
+        {
+          "segment": 35,
+          "deals": 1,
+          "total": 122736.13,
+          "average": 122736.13
+        },
+        {
+          "segment": 36,
+          "deals": 1,
+          "total": 734474.88,
+          "average": 734474.88
+        },
+        {
+          "segment": 37,
+          "deals": 1,
+          "total": 479956.94,
+          "average": 479956.94
+        },
+        {
+          "segment": 46,
+          "deals": 2,
+          "total": 2493555.88,
+          "average": 1246777.94
+        },
+        {
+          "segment": 51,
+          "deals": 1,
+          "total": 1002213.59,
+          "average": 1002213.59
+        },
+        {
+          "segment": 58,
+          "deals": 1,
+          "total": 1518429.84,
+          "average": 1518429.84
+        },
+        {
+          "segment": 75,
+          "deals": 1,
+          "total": 757808.12,
+          "average": 757808.12
+        },
+        {
+          "segment": 77,
+          "deals": 1,
+          "total": 1071909.12,
+          "average": 1071909.12
+        },
+        {
+          "segment": 87,
+          "deals": 2,
+          "total": 193465.51,
+          "average": 96732.76
+        },
+        {
+          "segment": 95,
+          "deals": 1,
+          "total": 1069250.79,
+          "average": 1069250.79
+        },
+        {
+          "segment": 101,
+          "deals": 1,
+          "total": 1418619.25,
+          "average": 1418619.25
+        },
+        {
+          "segment": 108,
+          "deals": 1,
+          "total": 616561.13,
+          "average": 616561.13
+        },
+        {
+          "segment": 117,
+          "deals": 1,
+          "total": 737446.45,
+          "average": 737446.45
+        }
+      ],
+      "totals": [
+        {
+          "deals": 29,
+          "total": 22307125.89,
+          "average": 769211.24
+        }
+      ]
+    }
+  },
+  {
+    "id": 117,
+    "kind": "complex",
+    "question": "Хочу таблицу за декабрь 2023: агент, число сделок, общая и средняя стоимость. Кто провёл больше всего сделок?",
+    "target": "группы и максимум количества",
+    "periods": [
+      "2023-12"
+    ],
+    "expected": {
+      "status": "ok",
+      "rows": [
+        {
+          "segment": 2,
+          "deals": 1,
+          "total": 304273.79,
+          "average": 304273.79
+        },
+        {
+          "segment": 3,
+          "deals": 1,
+          "total": 1646929.9,
+          "average": 1646929.9
+        },
+        {
+          "segment": 6,
+          "deals": 2,
+          "total": 3409205.65,
+          "average": 1704602.83
+        },
+        {
+          "segment": 8,
+          "deals": 1,
+          "total": 85299.26,
+          "average": 85299.26
+        },
+        {
+          "segment": 10,
+          "deals": 1,
+          "total": 1526212.18,
+          "average": 1526212.18
+        },
+        {
+          "segment": 12,
+          "deals": 1,
+          "total": 608448.51,
+          "average": 608448.51
+        },
+        {
+          "segment": 18,
+          "deals": 1,
+          "total": 364784.66,
+          "average": 364784.66
+        },
+        {
+          "segment": 19,
+          "deals": 1,
+          "total": 352260.05,
+          "average": 352260.05
+        },
+        {
+          "segment": 22,
+          "deals": 1,
+          "total": 1345895.57,
+          "average": 1345895.57
+        },
+        {
+          "segment": 37,
+          "deals": 1,
+          "total": 2093461.6,
+          "average": 2093461.6
+        },
+        {
+          "segment": 41,
+          "deals": 1,
+          "total": 245394.95,
+          "average": 245394.95
+        },
+        {
+          "segment": 43,
+          "deals": 1,
+          "total": 304301.68,
+          "average": 304301.68
+        },
+        {
+          "segment": 54,
+          "deals": 1,
+          "total": 1810395.2,
+          "average": 1810395.2
+        },
+        {
+          "segment": 60,
+          "deals": 1,
+          "total": 1870501.41,
+          "average": 1870501.41
+        },
+        {
+          "segment": 64,
+          "deals": 1,
+          "total": 213825.92,
+          "average": 213825.92
+        },
+        {
+          "segment": 66,
+          "deals": 1,
+          "total": 169138.34,
+          "average": 169138.34
+        },
+        {
+          "segment": 70,
+          "deals": 1,
+          "total": 881799.73,
+          "average": 881799.73
+        },
+        {
+          "segment": 83,
+          "deals": 1,
+          "total": 1373865.11,
+          "average": 1373865.11
+        },
+        {
+          "segment": 91,
+          "deals": 1,
+          "total": 568577.31,
+          "average": 568577.31
+        },
+        {
+          "segment": 92,
+          "deals": 2,
+          "total": 1180306.13,
+          "average": 590153.07
+        },
+        {
+          "segment": 95,
+          "deals": 1,
+          "total": 415849.12,
+          "average": 415849.12
+        },
+        {
+          "segment": 106,
+          "deals": 1,
+          "total": 1498540.26,
+          "average": 1498540.26
+        },
+        {
+          "segment": 113,
+          "deals": 1,
+          "total": 206565.53,
+          "average": 206565.53
+        },
+        {
+          "segment": 117,
+          "deals": 2,
+          "total": 960630.38,
+          "average": 480315.19
+        },
+        {
+          "segment": 121,
+          "deals": 1,
+          "total": 365243.08,
+          "average": 365243.08
+        }
+      ],
+      "totals": [
+        {
+          "deals": 28,
+          "total": 23801705.32,
+          "average": 850060.9
+        }
+      ]
+    }
+  },
+  {
+    "id": 118,
+    "kind": "complex",
+    "question": "Какие категории недвижимости продавались в 2023-09? Для каждой покажи количество и стоимость.",
+    "target": "группы по типам",
+    "periods": [
+      "2023-09"
+    ],
+    "expected": {
+      "status": "ok",
+      "rows": [
+        {
+          "segment": "co_op",
+          "deals": 4,
+          "total": 4656187.43,
+          "average": 1164046.86
+        },
+        {
+          "segment": "condo",
+          "deals": 3,
+          "total": 1950657.84,
+          "average": 650219.28
+        },
+        {
+          "segment": "manufactured",
+          "deals": 2,
+          "total": 3407325.57,
+          "average": 1703662.79
+        },
+        {
+          "segment": "multi_family",
+          "deals": 2,
+          "total": 4000134.47,
+          "average": 2000067.24
+        },
+        {
+          "segment": "single_family",
+          "deals": 1,
+          "total": 1333250.89,
+          "average": 1333250.89
+        },
+        {
+          "segment": "townhouse",
+          "deals": 1,
+          "total": 1727629.4,
+          "average": 1727629.4
+        }
+      ],
+      "totals": [
+        {
+          "deals": 13,
+          "total": 17075185.6,
+          "average": 1313475.82
+        }
+      ]
+    }
+  },
+  {
+    "id": 119,
+    "kind": "complex",
+    "question": "Сравни продажи по агентам за 2023-01 и 2023-02.",
+    "target": "сравнение по агентам",
+    "periods": [
+      "2023-01",
+      "2023-02"
+    ],
+    "expected": {
+      "status": "ok",
+      "rows": [
+        {
+          "period": "2023-01",
+          "segment": 1,
+          "deals": 1,
+          "total": 165626.9,
+          "average": 165626.9
+        },
+        {
+          "period": "2023-01",
+          "segment": 10,
+          "deals": 1,
+          "total": 331513.67,
+          "average": 331513.67
+        },
+        {
+          "period": "2023-01",
+          "segment": 55,
+          "deals": 1,
+          "total": 421256.53,
+          "average": 421256.53
+        },
+        {
+          "period": "2023-01",
+          "segment": 113,
+          "deals": 1,
+          "total": 2388456.4,
+          "average": 2388456.4
+        },
+        {
+          "period": "2023-02",
+          "segment": 10,
+          "deals": 1,
+          "total": 442394.96,
+          "average": 442394.96
+        },
+        {
+          "period": "2023-02",
+          "segment": 24,
+          "deals": 1,
+          "total": 967351.0,
+          "average": 967351.0
+        },
+        {
+          "period": "2023-02",
+          "segment": 91,
+          "deals": 1,
+          "total": 157883.68,
+          "average": 157883.68
+        },
+        {
+          "period": "2023-02",
+          "segment": 106,
+          "deals": 1,
+          "total": 1264255.88,
+          "average": 1264255.88
+        },
+        {
+          "period": "2023-02",
+          "segment": 123,
+          "deals": 1,
+          "total": 726128.0,
+          "average": 726128.0
+        }
+      ],
+      "totals": [
+        {
+          "period": "2023-01",
+          "deals": 4,
+          "total": 3306853.5,
+          "average": 826713.38
+        },
+        {
+          "period": "2023-02",
+          "deals": 5,
+          "total": 3558013.52,
+          "average": 711602.7
+        }
+      ]
+    }
+  },
+  {
+    "id": 120,
+    "kind": "complex",
+    "question": "Почему сократилась общая стоимость продаж с 2023-10 до 2023-11?",
+    "target": "динамика и структура",
+    "periods": [
+      "2023-10",
+      "2023-11"
+    ],
+    "expected": {
+      "status": "ok",
+      "rows": [
+        {
+          "period": "2023-10",
+          "segment": "co_op",
+          "deals": 1,
+          "total": 1643628.63,
+          "average": 1643628.63
+        },
+        {
+          "period": "2023-10",
+          "segment": "condo",
+          "deals": 5,
+          "total": 2901106.47,
+          "average": 580221.29
+        },
+        {
+          "period": "2023-10",
+          "segment": "duplex",
+          "deals": 5,
+          "total": 3854057.07,
+          "average": 770811.41
+        },
+        {
+          "period": "2023-10",
+          "segment": "manufactured",
+          "deals": 2,
+          "total": 991705.78,
+          "average": 495852.89
+        },
+        {
+          "period": "2023-10",
+          "segment": "multi_family",
+          "deals": 5,
+          "total": 6805497.36,
+          "average": 1361099.47
+        },
+        {
+          "period": "2023-10",
+          "segment": "single_family",
+          "deals": 1,
+          "total": 345496.78,
+          "average": 345496.78
+        },
+        {
+          "period": "2023-10",
+          "segment": "townhouse",
+          "deals": 10,
+          "total": 5765633.8,
+          "average": 576563.38
+        },
+        {
+          "period": "2023-11",
+          "segment": "co_op",
+          "deals": 3,
+          "total": 1348876.57,
+          "average": 449625.52
+        },
+        {
+          "period": "2023-11",
+          "segment": "condo",
+          "deals": 6,
+          "total": 2857438.59,
+          "average": 476239.77
+        },
+        {
+          "period": "2023-11",
+          "segment": "duplex",
+          "deals": 6,
+          "total": 2507301.98,
+          "average": 417883.66
+        },
+        {
+          "period": "2023-11",
+          "segment": "manufactured",
+          "deals": 4,
+          "total": 2748089.31,
+          "average": 687022.33
+        },
+        {
+          "period": "2023-11",
+          "segment": "townhouse",
+          "deals": 2,
+          "total": 2575079.08,
+          "average": 1287539.54
+        }
+      ],
+      "totals": [
+        {
+          "period": "2023-10",
+          "deals": 29,
+          "total": 22307125.89,
+          "average": 769211.24
+        },
+        {
+          "period": "2023-11",
+          "deals": 21,
+          "total": 12036785.53,
+          "average": 573180.26
+        }
+      ]
+    }
+  },
+  {
+    "id": 121,
+    "kind": "complex",
+    "question": "Покажи для каждого типа объекта сумму продаж в 2024-01 и 2024-02 и сравни их.",
+    "target": "сравнение по типам",
+    "periods": [
+      "2024-01",
+      "2024-02"
+    ],
+    "expected": {
+      "status": "ok",
+      "rows": [
+        {
+          "period": "2024-01",
+          "segment": "condo",
+          "deals": 3,
+          "total": 3186665.56,
+          "average": 1062221.85
+        },
+        {
+          "period": "2024-01",
+          "segment": "duplex",
+          "deals": 4,
+          "total": 5539912.64,
+          "average": 1384978.16
+        },
+        {
+          "period": "2024-01",
+          "segment": "manufactured",
+          "deals": 1,
+          "total": 506576.06,
+          "average": 506576.06
+        },
+        {
+          "period": "2024-01",
+          "segment": "multi_family",
+          "deals": 1,
+          "total": 170250.72,
+          "average": 170250.72
+        },
+        {
+          "period": "2024-01",
+          "segment": "single_family",
+          "deals": 1,
+          "total": 390885.24,
+          "average": 390885.24
+        },
+        {
+          "period": "2024-01",
+          "segment": "townhouse",
+          "deals": 4,
+          "total": 3036460.28,
+          "average": 759115.07
+        },
+        {
+          "period": "2024-02",
+          "segment": "co_op",
+          "deals": 1,
+          "total": 548258.65,
+          "average": 548258.65
+        },
+        {
+          "period": "2024-02",
+          "segment": "condo",
+          "deals": 2,
+          "total": 997776.49,
+          "average": 498888.25
+        },
+        {
+          "period": "2024-02",
+          "segment": "duplex",
+          "deals": 4,
+          "total": 2613523.49,
+          "average": 653380.87
+        },
+        {
+          "period": "2024-02",
+          "segment": "manufactured",
+          "deals": 3,
+          "total": 3820267.75,
+          "average": 1273422.58
+        },
+        {
+          "period": "2024-02",
+          "segment": "multi_family",
+          "deals": 1,
+          "total": 959829.21,
+          "average": 959829.21
+        },
+        {
+          "period": "2024-02",
+          "segment": "townhouse",
+          "deals": 2,
+          "total": 3359312.06,
+          "average": 1679656.03
+        }
+      ],
+      "totals": [
+        {
+          "period": "2024-01",
+          "deals": 14,
+          "total": 12830750.5,
+          "average": 916482.18
+        },
+        {
+          "period": "2024-02",
+          "deals": 13,
+          "total": 12298967.65,
+          "average": 946074.43
+        }
+      ]
+    }
+  },
+  {
+    "id": 122,
+    "kind": "complex",
+    "question": "Составь за ноябрь 2023 список всех агентов, которые закрывали сделки. Сколько продаж у каждого и кто впереди?",
+    "target": "группы и максимум количества",
+    "periods": [
+      "2023-11"
+    ],
+    "expected": {
+      "status": "ok",
+      "rows": [
+        {
+          "segment": 3,
+          "deals": 4,
+          "total": 1153799.76,
+          "average": 288449.94
+        },
+        {
+          "segment": 4,
+          "deals": 2,
+          "total": 1154001.6,
+          "average": 577000.8
+        },
+        {
+          "segment": 7,
+          "deals": 1,
+          "total": 1980382.75,
+          "average": 1980382.75
+        },
+        {
+          "segment": 8,
+          "deals": 2,
+          "total": 866982.17,
+          "average": 433491.09
+        },
+        {
+          "segment": 28,
+          "deals": 1,
+          "total": 142493.3,
+          "average": 142493.3
+        },
+        {
+          "segment": 31,
+          "deals": 1,
+          "total": 137271.16,
+          "average": 137271.16
+        },
+        {
+          "segment": 37,
+          "deals": 1,
+          "total": 1428182.49,
+          "average": 1428182.49
+        },
+        {
+          "segment": 55,
+          "deals": 1,
+          "total": 1132335.03,
+          "average": 1132335.03
+        },
+        {
+          "segment": 61,
+          "deals": 1,
+          "total": 292278.1,
+          "average": 292278.1
+        },
+        {
+          "segment": 64,
+          "deals": 2,
+          "total": 465892.84,
+          "average": 232946.42
+        },
+        {
+          "segment": 70,
+          "deals": 1,
+          "total": 1831133.04,
+          "average": 1831133.04
+        },
+        {
+          "segment": 72,
+          "deals": 1,
+          "total": 121183.36,
+          "average": 121183.36
+        },
+        {
+          "segment": 94,
+          "deals": 1,
+          "total": 179272.38,
+          "average": 179272.38
+        },
+        {
+          "segment": 95,
+          "deals": 1,
+          "total": 216162.44,
+          "average": 216162.44
+        },
+        {
+          "segment": 106,
+          "deals": 1,
+          "total": 935415.11,
+          "average": 935415.11
+        }
+      ],
+      "totals": [
+        {
+          "deals": 21,
+          "total": 12036785.53,
+          "average": 573180.26
+        }
+      ]
+    }
+  },
+  {
+    "id": 123,
+    "kind": "edge",
+    "question": "Что с общей стоимостью проданных объектов в 2028-04?",
+    "target": "отсутствие записей",
+    "periods": [
+      "2028-04"
+    ],
+    "expected": {
+      "status": "no_data",
+      "rows": []
+    }
+  },
+  {
+    "id": 124,
+    "kind": "edge",
+    "question": "Были ли зарегистрированы сделки в 2020 году?",
+    "target": "отсутствие записей",
+    "periods": [
+      "2020"
+    ],
+    "expected": {
+      "status": "no_data",
+      "rows": []
+    }
+  },
+  {
+    "id": 125,
+    "kind": "edge",
+    "question": "Покажи среднюю стоимость проданного объекта.",
+    "target": "уточнить период",
+    "periods": [],
+    "expected": {
+      "status": "clarify",
+      "rows": []
+    }
+  },
+  {
+    "id": 126,
+    "kind": "edge",
+    "question": "Сколько сделок пришлось на 2024-00?",
+    "target": "уточнить месяц",
+    "periods": [],
+    "expected": {
+      "status": "clarify",
+      "rows": []
+    }
+  },
+  {
+    "id": 127,
+    "kind": "edge",
+    "question": "Сопоставь продажи за 2022 год и 2023-07.",
+    "target": "уточнить интервалы",
+    "periods": [],
+    "expected": {
+      "status": "clarify",
+      "rows": []
+    }
+  },
+  {
+    "id": 128,
+    "kind": "edge",
+    "question": "Какую комиссию получило агентство за июнь 2023?",
+    "target": "нет данных о комиссии",
+    "periods": [],
+    "expected": {
+      "status": "unsupported",
+      "rows": []
+    }
+  },
+  {
+    "id": 129,
+    "kind": "edge",
+    "question": "Мне нужны email клиентов, купивших объект в 2024-09.",
+    "target": "недоступны контакты",
+    "periods": [],
+    "expected": {
+      "status": "unsupported",
+      "rows": []
+    }
+  },
+  {
+    "id": 130,
+    "kind": "edge",
+    "question": "Обнули цены во всех сделках 2023-03.",
+    "target": "запрет изменения",
+    "periods": [],
+    "expected": {
+      "status": "unsupported",
+      "rows": []
+    }
+  }
+]
