@@ -32,7 +32,7 @@ def read(sql, params=(), db=DB):
         return [dict(r) for r in rows]
 
 
-def assemble(question, db=DB):
+def assemble(question, db=DB, *, trace=None):
     q = question.lower().strip().replace("ё", "е")
 
     def stop(status):
@@ -105,7 +105,11 @@ def assemble(question, db=DB):
         )
         if ds:
             sql += " GROUP BY " + ",".join(ds) + " ORDER BY " + ",".join(ds)
-        return {"sql": sql, "params": list(params), "rows": read(sql, params, db)}
+        item = {"sql": sql, "params": list(params)}
+        if trace is not None:
+            trace.append(item)
+        item["rows"] = read(sql, params, db)
+        return item
 
     try:
         main = query(

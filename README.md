@@ -76,3 +76,27 @@
 4. Проверка: `uv run python evaluation/evaluate.py` и `uv run python -m unittest discover -s tests -v`.
 
 API-ключ для этой контрольной точки не требуется. Форматы периода: YYYY, YYYY-MM, «весь период». Для сравнения — два периода одинаковой гранулярности. Результаты: `evaluation/results.json`, эталон: `evaluation/golden_set.json`.
+
+## Контрольная точка 3 — экономика LLM
+
+[Вывод и источники](evaluation/CHECKPOINT_3.md) · [Квантили, бюджет и график](evaluation/metrics.md) · [Журнал 56 запусков](evaluation/runs.jsonl)
+
+Пересчитать опубликованные показатели без ключа и базы из корня проекта можно командой
+`uv run python -m evaluation.report`. Она проверяет суммы по вызовам, обновляет
+`evaluation/metrics.md` и `evaluation/cost.svg`. Текстовые выводы относятся к исходному замеру.
+
+Для нового **платного** прогона подготовьте SQLite по инструкции выше. Скопируйте
+`.env.example` в `.env`, если локального файла ещё нет. Заполните `OPENAI_API_KEY` для
+Disputa. В этой версии адрес и пара моделей зафиксированы для сопоставимости с тарифами.
+Используется стандартная библиотека Python.
+
+```sh
+uv run python -m evaluation.benchmark --log data/repeat.jsonl
+uv run python -m evaluation.report --log data/repeat.jsonl --out data/repeat
+uv run python -m unittest discover -s tests -v
+```
+
+Первый шаг выполняет 28 вопросов через каждую модель, при временной ошибке возможен
+один повтор. Используйте новое имя журнала при следующем запуске. Ответы сотруднику,
+таблицы, SQL и параметры доступны в `data/repeat.answers.jsonl`. Для передачи результатов
+используйте только проверенный обезличенный журнал. Каталог `data/` и `.env` исключены из Git.
