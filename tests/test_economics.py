@@ -6,7 +6,7 @@ from pathlib import Path
 from unittest.mock import patch
 from xml.etree import ElementTree
 
-from evaluation.benchmark import CASES, DIR, OSS, run, tariff
+from evaluation.benchmark import CASES, DIR, MODELS, OSS, SONNET, run, tariff
 from evaluation.check import BY_ID, check, reviewed, verdict
 from evaluation.report import generate, quantile, server, summarize
 from src.analyst import analyze, query
@@ -159,6 +159,18 @@ class Economics(unittest.TestCase):
                             query(item["sql"])
                 for c in r["calls"]:
                     self.assertAlmostEqual(tariff(c), c["usd"], places=12)
+
+    def test_sonnet_cost_and_coverage(self):
+        call = dict(input=1000, cached=200, output=100, provider=None, model=SONNET)
+        self.assertAlmostEqual(tariff(call), 0.00262)
+        rows = [
+            json.loads(line) for line in (DIR / "runs.jsonl").read_text().splitlines()
+        ]
+        self.assertCountEqual(
+            [(r["model"], r["id"]) for r in rows],
+            [(m, c["id"]) for m in MODELS for c in CASES],
+        )
+        self.assertIn("Claude Sonnet 5.5", (DIR / "cost.svg").read_text())
 
     def test_math(self):
         call = dict(

@@ -1,7 +1,7 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 516">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 575">
 <rect width="960" height="516" fill="white"/>
 <g font-family="Arial,sans-serif" font-size="15" fill="#172947">
-<text x="26" y="30" text-anchor="start">Расходы за месяц, USD</text>
+<text x="26" y="30" text-anchor="start">USD в месяц</text>
 <path d="M82,424.0 L902,424.0" stroke="#d8dfe8" stroke-width="1" stroke-dasharray="none"/>
 <text x="70" y="429.0" text-anchor="end">0.00</text>
 <text x="82.0" y="450" text-anchor="middle">0</text>
@@ -25,16 +25,27 @@
 <text x="123.79060221091746" y="76" text-anchor="start">Пилот · 220</text>
 <path d="M841.2592592592592,85 L841.2592592592592,424" stroke="#65758c" stroke-width="1.5" stroke-dasharray="6 5"/>
 <text x="841.2592592592592" y="76" text-anchor="end">Предел · 3997</text>
-<path d="M292,25 L316,25" stroke="#007665" stroke-width="4" stroke-dasharray="none"/>
-<text x="324" y="30" text-anchor="start">GPT-OSS 20B API</text>
+<path d="M159,25 L183,25" stroke="#007665" stroke-width="4" stroke-dasharray="none"/>
+<text x="191" y="30" text-anchor="start">GPT-OSS 20B API</text>
+<path d="M159,545 L183,545" stroke="#007665" stroke-width="4" stroke-dasharray="none"/>
+<text x="191" y="550" text-anchor="start">GPT-OSS 20B · 1.99</text>
 <path d="M82.0,424.0 L902.0,413.32619063860517" stroke="#007665" stroke-width="3" stroke-dasharray="none"/>
-<path d="M505,25 L529,25" stroke="#5d48cd" stroke-width="4" stroke-dasharray="none"/>
-<text x="537" y="30" text-anchor="start">Claude Haiku 5.5 API</text>
-<path d="M82.0,424.0 L902.0,411.3388467090879" stroke="#5d48cd" stroke-width="3" stroke-dasharray="none"/>
-<path d="M718,25 L742,25" stroke="#b54a16" stroke-width="4" stroke-dasharray="none"/>
-<text x="750" y="30" text-anchor="start">Mac mini · OSS</text>
+<path d="M363,25 L387,25" stroke="#5d48cd" stroke-width="4" stroke-dasharray="none"/>
+<text x="395" y="30" text-anchor="start">Claude Haiku 5.5 API</text>
+<path d="M363,545 L387,545" stroke="#5d48cd" stroke-width="4" stroke-dasharray="none"/>
+<text x="395" y="550" text-anchor="start">Claude Haiku 5.5 · 2.36</text>
+<path d="M82.0,424.0 L902.0,411.3388467090879" stroke="#5d48cd" stroke-width="3" stroke-dasharray="7 5"/>
+<path d="M567,25 L591,25" stroke="#0075b8" stroke-width="4" stroke-dasharray="none"/>
+<text x="599" y="30" text-anchor="start">Claude Sonnet 5.5 API</text>
+<path d="M567,545 L591,545" stroke="#0075b8" stroke-width="4" stroke-dasharray="none"/>
+<text x="599" y="550" text-anchor="start">Claude Sonnet 5.5 · 29.19</text>
+<path d="M82.0,424.0 L902.0,267.0577412145405" stroke="#0075b8" stroke-width="3" stroke-dasharray="none"/>
+<path d="M771,25 L795,25" stroke="#b54a16" stroke-width="4" stroke-dasharray="none"/>
+<text x="803" y="30" text-anchor="start">Mac mini · OSS</text>
+<path d="M771,545 L795,545" stroke="#b54a16" stroke-width="4" stroke-dasharray="none"/>
+<text x="803" y="550" text-anchor="start">Сервер · 59.55</text>
 <path d="M82.0,130.19951712322887 L841.2592592592592,127.57142857142861" stroke="#b54a16" stroke-width="3" stroke-dasharray="none"/>
-<text x="490" y="229" text-anchor="middle">До предела мощности обе модели по API дешевле сервера</text>
-<text x="490" y="257" text-anchor="middle">При 3997 решениях в месяц, USD</text>
-<text x="490" y="282" text-anchor="middle">GPT-OSS 1.99   ·   Claude 2.36   ·   Сервер 59.55</text>
+<text x="26" y="550" text-anchor="start">При 3997 задачах</text>
+<text x="162" y="197" text-anchor="start">Все три API дешевле сервера</text>
+<text x="162" y="219" text-anchor="start">в пределах его мощности.</text>
 </g></svg>

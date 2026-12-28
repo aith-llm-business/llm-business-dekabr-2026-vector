@@ -17,15 +17,17 @@ from src.analyst import analyze
 
 DIR = root / "evaluation"
 OSS = "openai/gpt-oss-20b"
-CLAUDE = "claude-haiku-5-5"
-MODELS = (OSS, CLAUDE)
+HAIKU = "claude-haiku-5-5"
+SONNET = "claude-sonnet-5-5"
+MODELS = (OSS, HAIKU, SONNET)
 # USD per million regular input, cache read, output (28 December 2026).
 RATES = {
     "CoreWeave": (0.03, 0.03, 0.13),
     "Groq": (0.17, 0.09, 0.36),
     "PrimeIntellect": (0.20, 0.18, 0.30),
     "Amazon Bedrock": (0.08, None, 0.35),
-    CLAUDE: (0.10, 0.01, 0.50),
+    SONNET: (2.00, 0.10, 10.00),
+    HAIKU: (0.10, 0.01, 0.50),
 }
 
 
@@ -51,12 +53,12 @@ def request(body, key):
 
 
 def tariff(call):
-    route = CLAUDE if call["model"] == CLAUDE else call["provider"]
+    route = call["model"] if call["model"] in (HAIKU, SONNET) else call["provider"]
     if route not in RATES or call.get("cache_write"):
         return None
     regular, hit, output = RATES[route]
     cached = call["cached"]
-    if cached is None and route == CLAUDE:
+    if cached is None and route in (HAIKU, SONNET):
         cached = 0  # No explicit caching requested for this short prompt.
     if None in (call["input"], call["output"], cached) or (cached and hit is None):
         return None
@@ -193,7 +195,7 @@ def api_key():
             config.setdefault(name.strip(), value.strip().strip("'\""))
     if config.get("OPENAI_BASE_URL", "").rstrip("/") != BASE:
         raise SystemExit("Проверьте OPENAI_BASE_URL для Disputa")
-    if config.get("OPENAI_MODEL", CLAUDE) != CLAUDE:
+    if config.get("OPENAI_MODEL", HAIKU) not in MODELS:
         raise SystemExit("Проверьте OPENAI_MODEL и тарифы")
     if not config.get("OPENAI_API_KEY"):
         raise SystemExit("Заполните OPENAI_API_KEY в .env")
@@ -204,6 +206,7 @@ def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--log", type=Path, default=root / "data/repeat.jsonl")
     parser.add_argument("--case", type=int, choices=[c["id"] for c in CASES])
+    parser.add_argument("--model", choices=MODELS)
     args = parser.parse_args()
     key = api_key()
     private = root / "data" / (args.log.stem + ".answers.jsonl")
@@ -223,6 +226,7 @@ def main():
             for case in CASES
             if args.case in (None, case["id"])
             for model in MODELS
+            if args.model in (None, model)
         ]
 
         def results():

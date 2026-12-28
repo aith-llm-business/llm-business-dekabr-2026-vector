@@ -6,14 +6,23 @@ from collections import Counter
 from math import floor
 from pathlib import Path
 
-from evaluation.benchmark import CASES, CLAUDE, DIR, MODELS, OSS, call_price, totals
+from evaluation.benchmark import (
+    CASES,
+    DIR,
+    HAIKU,
+    MODELS,
+    OSS,
+    SONNET,
+    call_price,
+    totals,
+)
 from evaluation.check import BY_ID, verdict
 
 LOAD = 220
 HOURS = 22 * 8
 PEAK = 3
 FIXED = 1019 / 36 + 10 + 20 + 0.005 * 720 * 0.20
-LABEL = {OSS: "GPT-OSS 20B", CLAUDE: "Claude Haiku 5.5"}
+LABEL = {OSS: "GPT-OSS 20B", HAIKU: "Claude Haiku 5.5", SONNET: "Claude Sonnet 5.5"}
 
 
 def quantile(values, p):
@@ -62,7 +71,7 @@ def chart(prices, capacity, variable, path):
         return 424 - 332 * n / ymax
 
     svg = [
-        '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 516">',
+        '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 575">',
         '<rect width="960" height="516" fill="white"/>',
         '<g font-family="Arial,sans-serif" font-size="15" fill="#172947">',
     ]
@@ -76,7 +85,7 @@ def chart(prices, capacity, variable, path):
             f'stroke-width="{width}" stroke-dasharray="{dash}"/>'
         )
 
-    label(26, 30, "Расходы за месяц, USD")
+    label(26, 30, "USD в месяц")
     for i in range(6):
         amount = ymax * i / 5
         line(82, y(amount), 902, y(amount), "#d8dfe8")
@@ -90,13 +99,24 @@ def chart(prices, capacity, variable, path):
         line(x(n), 85, x(n), 424, "#65758c", 1.5, "6 5")
         label(x(n), 76, title, anchor)
     for i, (model, color) in enumerate(
-        [(OSS, "#007665"), (CLAUDE, "#5d48cd"), (None, "#b54a16")]
+        [(OSS, "#007665"), (HAIKU, "#5d48cd"), (SONNET, "#0075b8"), (None, "#b54a16")]
     ):
-        pos = 292 + i * 213
+        pos = 159 + i * 204
         line(pos, 25, pos + 24, 25, color, 4)
         label(pos + 32, 30, LABEL[model] + " API" if model else "Mac mini · OSS")
+        at_limit = prices[model] * capacity if model else FIXED + capacity * variable
+        line(pos, 545, pos + 24, 545, color, 4)
+        label(pos + 32, 550, f"{LABEL[model] if model else 'Сервер'} · {at_limit:.2f}")
         if model:
-            line(x(0), y(0), x(xmax), y(prices[model] * xmax), color, 3)
+            line(
+                x(0),
+                y(0),
+                x(xmax),
+                y(prices[model] * xmax),
+                color,
+                3,
+                "7 5" if model == HAIKU else "none",
+            )
             point = crossing(prices[model], variable)
             if point and point <= capacity:
                 svg.append(
@@ -105,17 +125,10 @@ def chart(prices, capacity, variable, path):
                 label(x(point), y(prices[model] * point) - 10, f"{point:.1f}", "middle")
         else:
             line(x(0), y(FIXED), x(capacity), y(FIXED + capacity * variable), color, 3)
+    label(26, 550, f"При {capacity} задачах")
     if all(prices[m] * capacity < FIXED + capacity * variable for m in prices):
-        label(
-            490, 229, "До предела мощности обе модели по API дешевле сервера", "middle"
-        )
-        label(490, 257, f"При {capacity} решениях в месяц, USD", "middle")
-        label(
-            490,
-            282,
-            f"GPT-OSS {prices[OSS] * capacity:.2f}   ·   Claude {prices[CLAUDE] * capacity:.2f}   ·   Сервер {FIXED + capacity * variable:.2f}",
-            "middle",
-        )
+        label(162, 197, "Все три API дешевле сервера")
+        label(162, 219, "в пределах его мощности.")
     path.write_text("\n".join(svg + ["</g></svg>"]), encoding="utf-8")
 
 
@@ -223,6 +236,19 @@ def generate(log, out):
         "",
         "Решения по [критериям](RUBRIC.md). Полные таблицы и затраты доступны в [журнале](runs.jsonl).",
     ]
+    by_pair = {(r["model"], r["id"]): r["status"] for r in records}
+    audit.extend(
+        [
+            "",
+            "| Вопрос | " + " | ".join(LABEL[m] for m in MODELS) + " |",
+            "|---|" + "---|" * len(MODELS),
+        ]
+    )
+    for case in CASES:
+        results = [by_pair.get((m, case["id"]), "—") for m in MODELS]
+        audit.append(
+            f"| {case['id']}. {case['question']} | " + " | ".join(results) + " |"
+        )
     for row in sorted(records, key=lambda r: (r["id"], r["model"])):
         ev = row["evidence"]
         audit.extend(
